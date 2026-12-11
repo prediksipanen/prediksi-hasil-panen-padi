@@ -1,0 +1,116 @@
+{
+  "nama_model": "Extra Trees (tuned)",
+  "target": "Produktivitas_ton_ha",
+  "kolom_input": [
+    "Provinsi",
+    "Tahun",
+    "post2018",
+    "W_hujan_total",
+    "W_hujan_rata2",
+    "W_hujan_cv",
+    "W_bulan_kering",
+    "W_bulan_sangat_basah",
+    "W_suhu_rata2",
+    "W_suhu_maks",
+    "W_lembap_rata2"
+  ],
+  "fitur_numerik": [
+    "Tahun",
+    "post2018",
+    "W_hujan_total",
+    "W_hujan_rata2",
+    "W_hujan_cv",
+    "W_bulan_kering",
+    "W_bulan_sangat_basah",
+    "W_suhu_rata2",
+    "W_suhu_maks",
+    "W_lembap_rata2"
+  ],
+  "fitur_jendela": [
+    "W_hujan_total",
+    "W_hujan_rata2",
+    "W_hujan_cv",
+    "W_bulan_kering",
+    "W_bulan_sangat_basah",
+    "W_suhu_rata2",
+    "W_suhu_maks",
+    "W_lembap_rata2"
+  ],
+  "bulan_jendela_training": 1,
+  "periode_jendela_training": "Jan-Apr",
+  "panjang_jendela_bulan": 4,
+  "pakai_lag": false,
+  "lag_default": {
+    "Aceh": 5.856,
+    "Bengkulu": 4.63,
+    "Jambi": 4.416,
+    "Lampung": 4.778,
+    "Riau": 4.161,
+    "Sumatera Barat": 4.907,
+    "Sumatera Selatan": 4.892,
+    "Sumatera Utara": 5.343
+  },
+  "tahun_acuan": 2020,
+  "rentang_tahun_data": [
+    1993,
+    2020
+  ],
+  "n_baris_training": 208,
+  "periode_dikeluarkan": "2016-2017",
+  "metrik_cv": {
+    "R2": 0.9094,
+    "MAE": 0.1073,
+    "RMSE": 0.1892,
+    "MAPE": 2.56
+  },
+  "metrik_cv_std": {
+    "R2": 0.0368,
+    "MAE": 0.0225,
+    "RMSE": 0.0498,
+    "MAPE": 0.5205
+  },
+  "metrik_cv_r2_gabungan": 0.907,
+  "metrik_holdout_2014_2020": {
+    "R2": 0.5305,
+    "MAE": 0.2795,
+    "RMSE": 0.3452,
+    "MAPE": 5.8847
+  },
+  "parameter": {
+    "bootstrap": false,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validasi": "GroupKFold per tahun (5 fold) + holdout waktu 2014-2020",
+  "tanggal_dibuat": "2026-12-12 06:25",
+  "versi_library": {
+    "python": "3.12.10",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "optuna": "5.1.0",
+    "shap": "0.54.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  },
+  "ukuran_model_mb": 0.81
+}
