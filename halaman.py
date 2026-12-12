@@ -40,7 +40,7 @@ def beranda():
     meta = muat_metadata()
     d = data_model()
     st.markdown(
-        '<div class="hero"><span class="chip">🌾 Machine Learning untuk Pertanian</span>'
+        '<div class="hero"><span class="chip"><i class="fa-solid fa-seedling"></i>Machine Learning untuk Pertanian</span>'
         '<h1>Prediksi Hasil Panen Padi Sumatera</h1>'
         '<p>Perkirakan produktivitas dan produksi padi di 8 provinsi Sumatera, lalu temukan bulan mulai tanam '
         'yang iklimnya paling mendukung. Dibangun dari data produksi 1993-2020 dan data iklim bulanan NASA POWER.</p></div>',
@@ -48,15 +48,15 @@ def beranda():
 
     c = st.columns(4)
     with c[0]:
-        kartu("Cakupan", "8 <small>provinsi</small>", "Aceh s.d. Lampung")
+        kartu("Cakupan", "8 <small>provinsi</small>", "Aceh s.d. Lampung", fa="map-location-dot")
     with c[1]:
         kartu("Rentang data", f"{meta['rentang_tahun_data'][0]}-{meta['rentang_tahun_data'][1]}",
-              f"{len(d)} baris provinsi-tahun", "oranye")
+              f"{len(d)} baris provinsi-tahun", "oranye", fa="calendar")
     with c[2]:
-        kartu("Model terbaik", meta["nama_model"].replace(" (tuned)", ""), "dipilih dari 8+ model")
+        kartu("Model terbaik", meta["nama_model"].replace(" (tuned)", ""), "dipilih dari 8+ model", fa="trophy")
     with c[3]:
         kartu("Akurasi (validasi)", f"R² {angka(meta['metrik_cv']['R2'], 2)}",
-              f"MAPE {angka(meta['metrik_cv']['MAPE'], 1)}% · MAE {angka(meta['metrik_cv']['MAE'], 2)} ton/ha", "oranye")
+              f"MAPE {angka(meta['metrik_cv']['MAPE'], 1)}% · MAE {angka(meta['metrik_cv']['MAE'], 2)} ton/ha", "oranye", fa="bullseye")
 
     st.write("")
     kiri, kanan = st.columns([1, 1.25], gap="large")
@@ -87,7 +87,7 @@ def beranda():
 # =================================================================== 2. Prediksi
 def prediksi():
     meta = muat_metadata()
-    judul_halaman("🌾", "Prediksi Hasil Panen",
+    judul_halaman("wheat-awn", "Prediksi Hasil Panen",
                   "Masukkan rencana tanam untuk memperkirakan produktivitas (ton/ha) dan total produksi (ton).")
     kiri, kanan = st.columns([1, 1.7], gap="large")
     with kiri:
@@ -115,22 +115,22 @@ def prediksi():
         c = st.columns(2)
         with c[0]:
             kartu("Prediksi produktivitas", f"{angka(p, 2)} <small>ton/ha</small>",
-                  f"rentang ± {angka(mae, 2)} ton/ha: {angka(p - mae, 2)} s.d. {angka(p + mae, 2)}", "utama")
+                  f"rentang ± {angka(mae, 2)} ton/ha: {angka(p - mae, 2)} s.d. {angka(p + mae, 2)}", "utama", fa="seedling")
         with c[1]:
             kartu("Estimasi produksi", f"{angka(p * luas, 1)} <small>ton</small>",
                   f"{angka(luas, 2)} ha × {angka(p, 2)} ton/ha · rentang {angka((p - mae) * luas, 1)}-{angka((p + mae) * luas, 1)} ton",
-                  "utama")
+                  "utama", fa="warehouse")
         st.write("")
         c = st.columns(3)
         with c[0]:
             kartu("vs rata-rata 1993-2020", persen((p / hist['semua'] - 1) * 100),
-                  f"rata-rata {prov}: {angka(hist['semua'], 2)} ton/ha (tanpa 2016-2017)")
+                  f"rata-rata {prov}: {angka(hist['semua'], 2)} ton/ha (tanpa 2016-2017)", fa="chart-line")
         with c[1]:
             kartu("vs 3 tahun terakhir", persen((p / hist['terakhir3'] - 1) * 100),
-                  f"rata-rata 2018-2020: {angka(hist['terakhir3'], 2)} ton/ha", "oranye")
+                  f"rata-rata 2018-2020: {angka(hist['terakhir3'], 2)} ton/ha", "oranye", fa="clock-rotate-left")
         with c[2]:
             r = int(hasil.loc[hasil.Bulan_mulai == bulan, "Peringkat"].iloc[0])
-            kartu("Peringkat bulan ini", f"#{r} <small>dari 12</small>", f"{label_musim(bulan)} · skenario {label_sk}")
+            kartu("Peringkat bulan ini", f"#{r} <small>dari 12</small>", f"{label_musim(bulan)} · skenario {label_sk}", fa="ranking-star")
         st.write("")
         f1, f2 = grafik_iklim(iklim12, bulan, faktor, tambah)
         st.plotly_chart(f1, width="stretch", config={"displayModeBar": False})
@@ -149,7 +149,7 @@ def prediksi():
 # =================================================================== 3. Rekomendasi
 def rekomendasi():
     meta = muat_metadata()
-    judul_halaman("📅", "Rekomendasi Waktu Tanam",
+    judul_halaman("calendar-days", "Rekomendasi Waktu Tanam",
                   "Model memprediksi produktivitas untuk setiap bulan mulai tanam, lalu menyorot 3 bulan terbaik.")
     c = st.columns([1, 1, 1])
     with c[0]:
@@ -166,7 +166,7 @@ def rekomendasi():
         with col:
             kartu(f"Peringkat #{r.Peringkat}", f"Tanam {r.Bulan}",
                   f"{r.Periode} · {r.Musim}<br><b>{angka(r.Prediksi, 3)} ton/ha</b> ({persen(r.Selisih_pct, 2)} vs rata-rata) · "
-                  f"{r.Bulan_cukup_air}/4 bulan hujan ≥ 200 mm", "utama" if r.Peringkat == 1 else "hijau")
+                  f"{r.Bulan_cukup_air}/4 bulan hujan ≥ 200 mm", "utama" if r.Peringkat == 1 else "hijau", fa="medal")
     st.write("")
     st.plotly_chart(grafik_bulan(hasil, f"Prediksi produktivitas per bulan mulai tanam: {prov} (skenario {label_sk})"),
                     width="stretch", config={"displayModeBar": False})
@@ -175,12 +175,12 @@ def rekomendasi():
                "Karena pengaruh iklim terhadap produktivitas tahunan relatif kecil, gunakan rekomendasi ini sebagai "
                "<b>pertimbangan tambahan</b> bersama kalender tanam setempat, ketersediaan irigasi, dan saran penyuluh.")
     if int(top.Bulan_cukup_air.min()) <= 1:
-        kotak_info("💧 <b>Perhatikan air.</b> Sebagian bulan terbaik versi model jatuh di periode yang curah hujannya "
+        kotak_info("<i class='fa-solid fa-droplet lead'></i><b>Perhatikan air.</b> Sebagian bulan terbaik versi model jatuh di periode yang curah hujannya "
                    "di bawah acuan kebutuhan air padi sawah (±200 mm/bulan). Model mempelajari pola dari data tahunan "
                    "(bukan percobaan per bulan), sehingga hasil ini mengasumsikan kebutuhan air tercukupi, misalnya "
                    "lewat <b>irigasi</b>. Untuk sawah tadah hujan, pilih bulan dengan lebih banyak bulan hujan ≥ 200 mm "
                    "di tabel di bawah.")
-    t1, t2 = st.tabs(["📋 Tabel 12 bulan", "🗺️ Semua provinsi (iklim rata-rata)"])
+    t1, t2 = st.tabs(["Tabel 12 bulan", "Semua provinsi (iklim rata-rata)"])
     with t1:
         tab = hasil.sort_values("Peringkat")[["Peringkat", "Bulan", "Periode", "Musim", "Prediksi", "Selisih_pct",
                                               "Hujan_jendela", "Bulan_cukup_air"]]
@@ -210,14 +210,14 @@ def rekomendasi():
 
 # =================================================================== 4. Eksplorasi
 def eksplorasi():
-    judul_halaman("📊", "Eksplorasi Data", "Telusuri data produksi padi dan iklim 8 provinsi Sumatera, 1993-2020.")
+    judul_halaman("chart-column", "Eksplorasi Data", "Telusuri data produksi padi dan iklim 8 provinsi Sumatera, 1993-2020.")
     d = data_model()
     iklim = iklim_bulanan()
     pilih = st.multiselect("Provinsi", URUTAN_PROVINSI, default=URUTAN_PROVINSI)
     if not pilih:
         st.info("Pilih minimal satu provinsi.")
         return
-    t1, t2, t3 = st.tabs(["📈 Tren", "🌦️ Iklim bulanan", "🔥 Peta panas"])
+    t1, t2, t3 = st.tabs(["Tren", "Iklim bulanan", "Peta panas"])
     with t1:
         ukuran = st.radio("Ukuran", ["Produktivitas (ton/ha)", "Produksi (ton)", "Luas panen (ha)"], horizontal=True)
         kol = {"Produktivitas (ton/ha)": "Produktivitas_ton_ha", "Produksi (ton)": "Produksi",
@@ -265,23 +265,23 @@ def eksplorasi():
 # =================================================================== 5. Performa
 def performa():
     meta = muat_metadata()
-    judul_halaman("🧠", "Performa Model",
+    judul_halaman("brain", "Performa Model",
                   "Perbandingan model, akurasi model terbaik, dan faktor yang paling memengaruhi prediksi.")
     cv, ho = meta["metrik_cv"], meta["metrik_holdout_2014_2020"]
     c = st.columns(4)
     with c[0]:
-        kartu("R² validasi", angka(cv["R2"], 3), f"± {angka(meta['metrik_cv_std']['R2'], 3)} antar fold")
+        kartu("R² validasi", angka(cv["R2"], 3), f"± {angka(meta['metrik_cv_std']['R2'], 3)} antar fold", fa="bullseye")
     with c[1]:
-        kartu("MAE", f"{angka(cv['MAE'], 3)} <small>ton/ha</small>", "rata-rata kesalahan absolut", "oranye")
+        kartu("MAE", f"{angka(cv['MAE'], 3)} <small>ton/ha</small>", "rata-rata kesalahan absolut", "oranye", fa="ruler")
     with c[2]:
-        kartu("RMSE", f"{angka(cv['RMSE'], 3)} <small>ton/ha</small>", "kesalahan kuadrat rata-rata")
+        kartu("RMSE", f"{angka(cv['RMSE'], 3)} <small>ton/ha</small>", "kesalahan kuadrat rata-rata", fa="ruler-combined")
     with c[3]:
-        kartu("MAPE", f"{angka(cv['MAPE'], 2)}%", "kesalahan relatif rata-rata", "oranye")
+        kartu("MAPE", f"{angka(cv['MAPE'], 2)}%", "kesalahan relatif rata-rata", "oranye", fa="percent")
     st.caption(f"Model: **{meta['nama_model']}** · Validasi utama: GroupKFold per tahun (5 fold). "
                f"Uji ketahanan holdout 2014-2020: R² {angka(ho['R2'], 3)}, MAE {angka(ho['MAE'], 3)} ton/ha, "
                f"MAPE {angka(ho['MAPE'], 2)}%.")
 
-    t1, t2, t3, t4 = st.tabs(["🏁 Perbandingan model", "🎯 Aktual vs prediksi", "🔑 Faktor berpengaruh", "🗓️ Jendela tanam"])
+    t1, t2, t3, t4 = st.tabs(["Perbandingan model", "Aktual vs prediksi", "Faktor berpengaruh", "Jendela tanam"])
     with t1:
         pb = muat_csv("perbandingan_model.csv").sort_values("CV_RMSE_mean")
         warna = [HIJAU if m == meta["nama_model"] else "#9dc8f7" for m in pb.Model]
@@ -342,7 +342,7 @@ def performa():
 # =================================================================== 6. Tentang
 def tentang():
     meta = muat_metadata()
-    judul_halaman("ℹ️", "Tentang Aplikasi", "Sumber data, metode, dan keterbatasan yang perlu diketahui.")
+    judul_halaman("circle-info", "Tentang Aplikasi", "Sumber data, metode, dan keterbatasan yang perlu diketahui.")
     c1, c2 = st.columns(2, gap="large")
     with c1:
         st.markdown("#### Sumber data")

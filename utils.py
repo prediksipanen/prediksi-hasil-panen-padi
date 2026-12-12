@@ -92,6 +92,7 @@ def rata_historis(provinsi):
 CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
 html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textarea {{
     font-family: 'Plus Jakarta Sans', sans-serif;
 }}
@@ -107,7 +108,25 @@ h1, h2, h3 {{ color: {TEKS}; letter-spacing: -0.01em; }}
 .hero .chip {{ display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
     padding: .25rem .75rem; border-radius: 999px; font-size: .78rem; font-weight: 600; margin-bottom: .8rem; }}
 .page-title {{ display: flex; align-items: center; gap: .7rem; margin: 0 0 .2rem 0; }}
-.page-title .ico {{ font-size: 1.8rem; }}
+.page-title .ico {{ width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center;
+    justify-content: center; background: linear-gradient(135deg, #E8F5E9 0%, #FFF3E0 100%); color: {HIJAU};
+    font-size: 1.3rem; flex-shrink: 0; }}
+.card .label i {{ color: {HIJAU}; margin-right: .4rem; }}
+.card.oranye .label i {{ color: {ORANYE}; }}
+.hero .chip i {{ margin-right: .35rem; }}
+.infobox i.lead {{ color: {ORANYE}; margin-right: .4rem; }}
+.brand {{ font-weight: 800; font-size: 1.15rem; color: {TEKS}; display: flex; align-items: center; gap: .55rem;
+    margin: .2rem 0 .3rem 0; }}
+.brand i {{ color: {HIJAU}; }}
+/* ikon Font Awesome untuk menu navigasi sidebar (urutan = urutan halaman) */
+[data-testid="stSidebarNav"] a::before {{ font-family: "Font Awesome 6 Free"; font-weight: 900; width: 1.3rem;
+    text-align: center; color: {HIJAU}; font-size: .95rem; margin-right: .15rem; }}
+[data-testid="stSidebarNav"] li:nth-child(1) a::before {{ content: "\\f015"; }}
+[data-testid="stSidebarNav"] li:nth-child(2) a::before {{ content: "\\e2cd"; }}
+[data-testid="stSidebarNav"] li:nth-child(3) a::before {{ content: "\\f073"; }}
+[data-testid="stSidebarNav"] li:nth-child(4) a::before {{ content: "\\e0e3"; }}
+[data-testid="stSidebarNav"] li:nth-child(5) a::before {{ content: "\\f5dc"; }}
+[data-testid="stSidebarNav"] li:nth-child(6) a::before {{ content: "\\f05a"; }}
 .page-title h2 {{ margin: 0; font-weight: 800; font-size: 1.7rem; }}
 .page-sub {{ color: {TEKS2}; margin-bottom: 1.2rem; }}
 .card {{
@@ -149,11 +168,17 @@ def pasang_gaya():
 
 
 def judul_halaman(ikon, judul, sub=""):
-    st.markdown(f'<div class="page-title"><span class="ico">{ikon}</span><h2>{judul}</h2></div>'
+    st.markdown(f'<div class="page-title"><span class="ico"><i class="fa-solid fa-{ikon}"></i></span><h2>{judul}</h2></div>'
                 f'<div class="page-sub">{sub}</div>', unsafe_allow_html=True)
 
 
-def kartu(label, nilai, catatan="", gaya="hijau"):
+def ikon(nama):
+    """Ikon Font Awesome (solid), mis. ikon("seedling")."""
+    return f'<i class="fa-solid fa-{nama}"></i>'
+
+
+def kartu(label, nilai, catatan="", gaya="hijau", fa=None):
+    label = (ikon(fa) + label) if fa else label
     st.markdown(f'<div class="card {gaya}"><div class="label">{label}</div>'
                 f'<div class="value">{nilai}</div><div class="note">{catatan}</div></div>',
                 unsafe_allow_html=True)
