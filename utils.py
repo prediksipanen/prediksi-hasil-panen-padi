@@ -131,7 +131,7 @@ h1, h2, h3 {{ color: {TEKS}; letter-spacing: -0.01em; }}
 .page-sub {{ color: {TEKS2}; margin-bottom: 1.2rem; }}
 .card {{
     background: white; border: 1px solid #E3EBE4; border-radius: 18px; padding: 1.1rem 1.2rem;
-    box-shadow: 0 4px 14px rgba(27,42,31,0.05); height: 100%;
+    box-shadow: 0 4px 14px rgba(27,42,31,0.05); height: 100%; box-sizing: border-box;
 }}
 .card .label {{ color: {TEKS2}; font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }}
 .card .value {{ color: {TEKS}; font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-top: .25rem;
@@ -153,6 +153,18 @@ h1, h2, h3 {{ color: {TEKS}; letter-spacing: -0.01em; }}
 div[data-testid="stForm"] {{ border-radius: 18px; border: 1px solid #E3EBE4; background: #FBFDFB; }}
 .stTabs [data-baseweb="tab-list"] {{ gap: .4rem; }}
 .stTabs [data-baseweb="tab"] {{ border-radius: 10px 10px 0 0; padding: .5rem 1rem; }}
+/* Responsif untuk tablet/laptop kecil (Streamlit baru menumpuk kolom di bawah 640 px).
+   Baris kartu: 2 per baris kalau ruang < 760 px, 1 per baris kalau < 420 px. */
+[data-testid="stHorizontalBlock"]:has(.card):not(:has([data-testid="stHorizontalBlock"])) {{
+    container-type: inline-size; flex-wrap: wrap; row-gap: 2rem !important; }}
+@container (max-width: 760px) {{
+    [data-testid="stColumn"] {{ flex: 1 1 calc(50% - 1rem) !important; min-width: calc(50% - 1rem) !important; }} }}
+@container (max-width: 420px) {{
+    [data-testid="stColumn"] {{ flex: 1 1 100% !important; min-width: 100% !important; }} }}
+/* Baris luar yang berisi form + kartu (halaman Prediksi): turun ke bawah kalau sempit. */
+[data-testid="stHorizontalBlock"]:has([data-testid="stHorizontalBlock"] .card) {{ flex-wrap: wrap; row-gap: 1rem !important; }}
+[data-testid="stHorizontalBlock"]:has([data-testid="stHorizontalBlock"] .card) > [data-testid="stColumn"] {{
+    min-width: min(280px, 100%); }}
 @media (max-width: 640px) {{
     .hero {{ padding: 1.4rem 1.2rem; border-radius: 16px; }}
     .hero h1 {{ font-size: 1.45rem; }}

@@ -77,7 +77,7 @@ def beranda():
         fig = go.Figure(go.Scatter(x=s.Tahun, y=s.Produktivitas, mode="lines+markers",
                                    line=dict(color=HIJAU, width=3), marker=dict(size=7),
                                    hovertemplate="%{x}: %{y:.2f} ton/ha<extra></extra>"))
-        fig.update_layout(title="Rata-rata produktivitas padi 8 provinsi (ton/ha)")
+        fig.update_layout(title="Produktivitas rata-rata 8 provinsi")
         fig.update_yaxes(title="ton/ha")
         st.plotly_chart(gaya_plotly(fig, 330, False), width="stretch", config={"displayModeBar": False})
         st.caption("Tahun 2016-2017 tidak ditampilkan karena datanya tidak wajar (lihat halaman Tentang).")
@@ -168,7 +168,7 @@ def rekomendasi():
                   f"{r.Periode} · {r.Musim}<br><b>{angka(r.Prediksi, 3)} ton/ha</b> ({persen(r.Selisih_pct, 2)} vs rata-rata) · "
                   f"{r.Bulan_cukup_air}/4 bulan hujan ≥ 200 mm", "utama" if r.Peringkat == 1 else "hijau", fa="medal")
     st.write("")
-    st.plotly_chart(grafik_bulan(hasil, f"Prediksi produktivitas per bulan mulai tanam: {prov} (skenario {label_sk})"),
+    st.plotly_chart(grafik_bulan(hasil, f"Prediksi per bulan mulai tanam: {prov} ({label_sk})"),
                     width="stretch", config={"displayModeBar": False})
     rentang = (hasil.Prediksi.max() / hasil.Prediksi.min() - 1) * 100
     kotak_info(f"Selisih antara bulan terbaik dan terburuk di {prov} sekitar <b>{angka(rentang, 1)}%</b>. "
