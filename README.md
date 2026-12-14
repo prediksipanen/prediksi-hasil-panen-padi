@@ -18,7 +18,18 @@ Aplikasi Streamlit untuk memperkirakan **produktivitas padi (ton/ha)** dan **est
 - Fitur: provinsi, tren tahun, penanda periode 2018+, dan 8 fitur iklim jendela tanam 4 bulan.
 
 ## Menjalankan secara lokal
+
+### Windows (paling mudah)
+1. Pastikan **Python 3.12** sudah terpasang (centang *Add python.exe to PATH* saat instalasi).
+2. Klik dua kali **`setup.bat`**: membuat virtual environment `.venv` dan menginstall semua library di `requirements.txt` (sekali saja, butuh internet, sekitar 2-5 menit).
+3. Klik dua kali **`run.bat`**: aplikasi menyala dan browser terbuka di `http://localhost:8501`. Tekan `Ctrl+C` di jendela hitam untuk berhenti.
+
+`run.bat` otomatis menjalankan `setup.bat` jika belum pernah di-setup. Jika port 8501 sedang dipakai, jalankan dari Command Prompt: `run.bat 8502`.
+
+### Manual (Windows/macOS/Linux)
 ```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
