@@ -30,7 +30,25 @@ echo [1/3] Python ditemukan:
 %PY% --version
 echo.
 
+rem --- Cek panjang path folder (batas 260 karakter Windows) ---
+rem File terpanjang di dalam .venv sekitar 166 karakter, jadi folder maksimal 90 karakter
+rem kecuali dukungan path panjang Windows (LongPathsEnabled) sudah aktif.
+set "LONGOK="
+reg query "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v LongPathsEnabled 2>nul | find "0x1" >nul && set "LONGOK=1"
+if not defined LONGOK (
+    %PY% -c "import os,sys; n=len(os.getcwd()); sys.exit(0 if n<=90 else 3)"
+    if errorlevel 3 goto :pathpanjang
+)
+
 rem --- 2. Buat virtual environment .venv ---
+rem .venv yang sudah ada tapi rusak (misalnya instalasi sebelumnya terputus) dihapus lalu dibuat ulang
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" -c "import streamlit, streamlit.proto, sklearn, pandas, numpy, plotly, joblib" >nul 2>&1
+    if errorlevel 1 (
+        echo [2/3] .venv lama belum lengkap atau rusak, dihapus lalu dibuat ulang ...
+        rmdir /s /q ".venv"
+    )
+)
 if exist ".venv\Scripts\python.exe" (
     echo [2/3] Virtual environment .venv sudah ada, dipakai ulang.
 ) else (
@@ -48,11 +66,13 @@ echo [3/3] Menginstall library, butuh koneksi internet, sekitar 2-5 menit ...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip --disable-pip-version-check -q
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt --disable-pip-version-check
 if errorlevel 1 (
-    echo [GAGAL] Install library gagal. Cek koneksi internet lalu jalankan setup.bat lagi.
+    echo [GAGAL] Install library gagal. Lihat pesan error di atas.
+    echo Penyebab umum: koneksi internet terputus, atau path folder terlalu panjang.
+    echo Setelah diperbaiki, jalankan setup.bat lagi.
     goto :gagal
 )
 
-".venv\Scripts\python.exe" -c "import streamlit, sklearn, pandas, plotly, joblib; print('Cek library OK: streamlit', streamlit.__version__, '| scikit-learn', sklearn.__version__)"
+".venv\Scripts\python.exe" -c "import streamlit, streamlit.proto, sklearn, pandas, numpy, plotly, joblib; print('Cek library OK: streamlit', streamlit.__version__, '| scikit-learn', sklearn.__version__)"
 if errorlevel 1 goto :gagal
 
 echo.
@@ -63,6 +83,16 @@ echo.
 if /i not "%~1"=="/nopause" pause
 endlocal
 exit /b 0
+
+:pathpanjang
+echo [GAGAL] Lokasi folder terlalu panjang untuk Windows. Folder sekarang:
+echo   %CD%
+echo.
+echo Pindahkan folder aplikasi ini ke lokasi yang lebih pendek, misalnya:
+echo   C:\PrediksiPadi
+echo lalu jalankan setup.bat lagi dari lokasi baru.
+echo Jika sebelumnya sudah terbentuk folder .venv di lokasi lama, hapus saja.
+goto :gagal
 
 :gagal
 echo.
